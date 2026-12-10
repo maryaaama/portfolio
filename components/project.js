@@ -13,7 +13,7 @@ const Project = ({ id, name, href, imageSrc, description }) => {
 
   // متن کوتاه برای موبایل
   const shortText = t(descriptionKey).length > 80 
-    ? t(descriptionKey).slice(0, 80) + "..." 
+    ? t(descriptionKey).slice(0, 80).trimEnd() + "…" 
     : t(descriptionKey);
 
   return (
@@ -37,19 +37,17 @@ const Project = ({ id, name, href, imageSrc, description }) => {
           </h5>
         </a>
         <p className="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify flex-1 break-words whitespace-normal">
-            {showMore ? t(descriptionKey) : shortText}
-            {t(descriptionKey).length > 80 && !showMore && (
-              <span
-                className="text-blue-600 cursor-pointer ms-1"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setShowMore(true);
-                }}
-              >
-                ...
-              </span>
-            )}
-          </p>
+          {showMore ? t(descriptionKey) : shortText}
+          {t(descriptionKey).length > 80 && (
+            <button
+              type="button"
+              className="block mt-1 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline py-1"
+              onClick={() => setShowMore(!showMore)}
+            >
+              {showMore ? t("Show less") : t("Show more")}
+            </button>
+          )}
+        </p>
 
         <a
           href={href}

@@ -8,7 +8,7 @@ import Image from "next/image";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import ProgressBar from '../components/ProgressBar';
-import db from '/data/db.json';
+import db from '/data/db.js';
 import { useTranslation } from 'next-i18next';
 import ThemeToggle from '../components/ThemeToggle';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
@@ -17,7 +17,6 @@ import { Navigation, Pagination } from 'swiper/modules';
 import "swiper/css";
 import "swiper/css/navigation";
 import styles from "/styles/Slider.module.css";
-import ProjectVideoGallery from "../components/ProjectVideoGallery"
 import Services from '../components/services';
 import Project from "../components/project";
 
@@ -104,7 +103,7 @@ export default function Home() {
                       <a className="block px-4 py-2 data-[focus]:bg-blue-100 dark:data-[focus]:bg-blue-700 dark:text-slate-200 rtl:text-left rtl:font-IRANRounded text-xs" href="#Skills">{t("Skills")}</a>
                     </MenuItem>
                     <MenuItem>
-                      <a className="block px-4 py-2 data-[focus]:bg-blue-100 dark:data-[focus]:bg-blue-700 dark:text-slate-200 rtl:text-left rtl:font-IRANRounded text-xs" href="#projects">{t("Projects")}</a>
+                      <a className="block px-4 py-2 data-[focus]:bg-blue-100 dark:data-[focus]:bg-blue-700 dark:text-slate-200 rtl:text-left rtl:font-IRANRounded text-xs" href="#Projects">{t("Projects")}</a>
                     </MenuItem>
                   </MenuItems>
                 </Menu>
@@ -125,7 +124,7 @@ export default function Home() {
           <div className="flex flex-col items-start lg:mr-10 rtl:ml-10">
             <h3 className="mb-3 lg:text-xl text-lg font-bold rtl:font-IRANRounded">{t("I am")}</h3>
             <h1 className="lg:text-7xl text-xl mb-3 font-bold rtl:font-IRANRounded rtl:mb-6">{t("Maryam Alipour")}</h1>
-            <h2 className="lg:text-4xl text-xl font-medium animate-pulse rtl:font-IRANRounded mb-3">{t("Front End Developer")}</h2>
+            <h2 className="lg:text-4xl text-xl font-medium animate-pulse rtl:font-IRANRounded mb-3">{t("Front End & WordPress Developer")}</h2>
             <h2 className="lg:text-4xl text-xl font-medium animate-pulse rtl:font-IRANRounded">{t("Software engineer")}</h2>
             <div className="flex mt-3">
               {locale === "fa" ? (
@@ -172,7 +171,6 @@ export default function Home() {
         </div>
         {/*/////////////////////////////////////////////////////////////////*/}
         <Services/>
-        <ProjectVideoGallery />
         <div className="flex  flex-col lg:flex-row lg:gap-x-10 lg:justify-around justify-center lg:w-2/3 w-11/12 my-10">
           <div className=" w-11/12 rtl:mr-5 ml-5 lg:w-1/2 lg:basis-2/4 mb-10 ">
             <h1 id='experience' className="lg:text-5xl text-2xl mb-12 rtl:text-center rtl:font-IRANRounded">{t("Skills & Experience")}</h1>
@@ -183,13 +181,13 @@ export default function Home() {
                   <h6 className="lg:text-base text-xs font-sans">wordpress</h6>
                   <span className="text-xs lg:text-base">95%</span>
                 </div>
-                <ProgressBar value={50} color="#8A2BE2" />
+                <ProgressBar value={95} color="#8A2BE2" />
 
                 <div className="flex items-center justify-between">
                   <h6 className="lg:text-base text-xs font-sans">n8n</h6>
                   <span className="text-xs lg:text-base">70%</span>
                 </div>
-                <ProgressBar value={50} color="#FFA500" />
+                <ProgressBar value={70} color="#FFA500" />
 
                 <div className="flex items-center justify-between">
                   <h6 className="lg:text-base text-xs font-sans">JavaScript</h6>
@@ -202,7 +200,7 @@ export default function Home() {
                   <h6 className="lg:text-base text-xs font-sans">TailwindCSS</h6>
                   <span className="text-xs lg:text-base">90%</span>
                 </div>
-                <ProgressBar value={85} color="#286eb4" />
+                <ProgressBar value={90} color="#286eb4" />
 
                 <div className="flex items-center justify-between">
                   <h6 className="lg:text-base text-xs font-sans ">Next.js</h6>
@@ -238,7 +236,7 @@ export default function Home() {
               <div className='grid grid-cols-2 gap-4 mt-5 pl-5'>
                 <div className='grid gap-y-5'>
                   <div className='mb-5 rtl:mr-5'>
-                    <h5 className='lg:text-2xl text-sm rtl:text-right rtl:font-IRANRounded'>{t("Front End Developer")}</h5>
+                    <h5 className='lg:text-2xl text-sm rtl:text-right rtl:font-IRANRounded'>{t("Front End & WordPress Developer")}</h5>
                     <hr className='my-2 text-current'></hr>
                     <p className='lg:text-lg text-xs text-[#286eb4] rtl:text-right'>{t("2025 now")}</p>
                     <h6 className='lg:text-xl text-sm rtl:text-right rtl:font-IRANRounded'>{t("FasaGostar Tehran")}</h6>
@@ -301,17 +299,20 @@ export default function Home() {
             </div>
 
             {/* Show more button */}
-            {!showAll && db.projects.length > 3 && (
+            {db.projects.length > 3 && (
               <div className="flex justify-center mt-8">
                 <button
-                  onClick={() => setShowAll(true)}
+                  onClick={() => {
+                    if (showAll) document.getElementById("Projects")?.scrollIntoView({ behavior: "smooth" });
+                    setShowAll(!showAll);
+                  }}
                   className="bg-gradient-to-r from-[#eca348] to-[#ee9324] text-white 
              font-[IRANRounded] lg:text-lg text-sm font-semibold 
              rounded-lg px-6 py-2 flex items-center justify-center 
              hover:opacity-90 transition duration-300 ease-in 
              rtl:font-IRANRounded"
                 >
-                  {t("Show more")}
+                  {showAll ? t("Show less") : t("Show more")}
                 </button>
 
               </div>
@@ -323,18 +324,20 @@ export default function Home() {
           <div className='grid grid-cols lg:w-1/2 w-full py-24 lg:py-32 ml-9 lg:ml-0 rtl:mr-9'>
             <div className='py-10'>
               <h1 className='lg:text-5xl text-xl rtl:text-right rtl:font-IRANRounded'>{t("Let's Work Together")}</h1>
+              {locale === 'fa' && (
               <div className='mt-16'>
                 <p className='lg:text-xl text-lg text-slate-500 mb-5 rtl:text-right rtl:font-IRANRounded'>{t("Call me:")}</p>
-                <h3 className='lg:text-3xl text-lg'>09193429924</h3>
+                <h3 className='lg:text-3xl text-lg'><a href='tel:+989193429924' dir='ltr'>09193429924</a></h3>
                 <hr className='mr-9 rtl:mr-0'></hr>
               </div>
+              )}
               <div className='mt-16'>
                 <p className='lg:text-xl text-lg text-slate-500 mb-5 rtl:text-right rtl:font-IRANRounded'>{t("Mail me:")}</p>
-                <h3 className='lg:text-3xl text-lg'>maryamalipour1901@gmail.com</h3>
+                <h3 className='lg:text-3xl text-lg break-all'><a href='mailto:maryamalipour1901@gmail.com' className='hover:text-[#ee9324]'>maryamalipour1901@gmail.com</a></h3>
                 <hr className='mr-9 rtl:mr-0'></hr>
               </div>
               <div className='mt-16'>
-                <p className='text-xl text-slate-500 mb-7 rtl:font-IRANRounded'>Follow me:</p>
+                <p className='text-xl text-slate-500 mb-7 rtl:font-IRANRounded'>{t("Follow me:")}</p>
                 <div className='flex'>
                   <div className='bg-gradient-to-r via-40% via-[#f1d4ad] from-[#eca348] to-[#ee9324] rounded-lg shadow-lg shadow-slate-700 ring-2 ring-[#f5ad55] sm:w-12 sm:h-12 w-8 h-8 flex justify-center items-center mr-4'>
                     <a href='https://github.com/maryaaama' target="_blank" rel="noopener noreferrer">
@@ -342,7 +345,7 @@ export default function Home() {
                     </a>
                   </div>
                   <div className='bg-gradient-to-r via-40% via-[#f1d4ad] from-[#eca348] to-[#f0890b] rounded-lg shadow-lg shadow-slate-700 ring-2 ring-[#f5ad55] sm:w-12 sm:h-12 w-8 h-8 flex justify-center items-center mr-4'>
-                    <a href='https://wa.me/9193429924?text=Hey%there%How’re%you%doing' target="_blank" rel="noopener noreferrer" >
+                    <a href='https://wa.me/989193429924' target="_blank" rel="noopener noreferrer" >
                       <img src='/img/whatsapp.png' alt='whatsapp' />
                     </a>
                   </div>

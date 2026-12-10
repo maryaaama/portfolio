@@ -1,6 +1,6 @@
-{
+// پروژه‌های نمونه‌کار. برای پنهان کردن یک پروژه، کافی است آن را با /* */ کامنت کنید.
+const db = {
   "projects": [
-    
     {
       "id": 0,
       "name": "ReserveYar Plugin",
@@ -11,9 +11,23 @@
     {
       "id": 1,
       "name": "Bazaryab Automation Platform",
-      "href": "https://bazaryab.vercel.app/",
-      "imageSrc": "/img/divarsearch.png",
+      "href": "https://bazaryab.vercel.app/auth",
+      "imageSrc": "/img/bazaryab-demo.jpg",
       "description": "bazaryabDescription"
+    },
+    {
+      "id": 14,
+      "name": "Parmis Perfume Store (Next.js + Headless WordPress)",
+      "href": "https://shopwordpressnext.vercel.app",
+      "imageSrc": "/img/parmis-shop.jpg",
+      "description": "parmisShopDescription"
+    },
+    {
+      "id": 15,
+      "name": "Parmis Perfume Store (WordPress)",
+      "href": "https://shop.zamalaser.ir/",
+      "imageSrc": "/img/parmis-wordpress.jpg",
+      "description": "parmisWordpressDescription"
     },
     {
       "id": 10,
@@ -57,13 +71,13 @@
       "imageSrc": "/img/Alipourweb.png",
       "description": "nextauthDescription"
     },
-    {
+    /*{
       "id": 4,
       "name": "next-coffee",
       "href": "https://maryaaama.github.io/next-coffee/",
       "imageSrc": "/img/cofee1.png",
       "description": "nextCoffeeDescription"
-    },
+    },*/
     {
       "id": 5,
       "name": "Dashbord",
@@ -78,7 +92,7 @@
       "imageSrc": "/img/zama.png",
       "description": "zamalaserDescription"
     },
-    {
+    /*{
       "id": 7,
       "name": "Wordpress CMS",
       "href": "https://moj-sherkat.vercel.app",
@@ -98,6 +112,8 @@
       "href": "https://maryaaama.github.io/crypto-dashboard/",
       "imageSrc": "/img/cryptodata.png",
       "description": "cryptoDashboardDescription"
-    }
+    }*/
   ]
-}
+};
+
+export default db;
