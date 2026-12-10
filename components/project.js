@@ -22,7 +22,7 @@ const Project = ({ id, name, href, imageSrc, description }) => {
         <div className="relative w-full h-56">
           <Image
             src={imageSrc}
-            alt={id}
+            alt={name}
             fill
             className="object-cover rounded-t-lg"
             sizes="(max-width: 640px) 100vw, 454px"

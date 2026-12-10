@@ -16,6 +16,34 @@
       "description": "bazaryabDescription"
     },
     {
+      "id": 10,
+      "name": "Dental Clinic – ReserveYar Booking",
+      "href": "https://doctor.zamalaser.ir/",
+      "imageSrc": "/img/doctor-zamalaser.jpg",
+      "description": "doctorZamalaserDescription"
+    },
+    {
+      "id": 11,
+      "name": "Roshiga Honey Store",
+      "href": "https://roshigahoney.com",
+      "imageSrc": "/img/roshiga.jpg",
+      "description": "roshigaDescription"
+    },
+    {
+      "id": 12,
+      "name": "Negin Ghoti Ariana",
+      "href": "https://neginghoti.ir",
+      "imageSrc": "/img/neginghoti.jpg",
+      "description": "neginghotiDescription"
+    },
+    {
+      "id": 13,
+      "name": "Carton Packaging Store",
+      "href": "https://carton.fasamag.ir",
+      "imageSrc": "/img/carton.jpg",
+      "description": "cartonDescription"
+    },
+    {
       "id": 2,
       "name": "Landing karjoo",
       "href": "https://karjoo.plus",
