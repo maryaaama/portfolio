@@ -1,32 +1,28 @@
 // components/ThemeToggle.js
 import { useEffect, useState } from 'react';
-import MoonIcon from './MoonIcon';
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState('light');
+import { SunIcon, MoonIcon } from '@heroicons/react/24/outline';
 
+export default function ThemeToggle({ labelLight = 'Light mode', labelDark = 'Dark mode' }) {
+  const [theme, setTheme] = useState(null);
+
+  // The real theme is already set on <html> by the script in _document.js.
   useEffect(() => {
-    // Set theme based on user's system preference or saved preference
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    if (savedTheme) {
-      setTheme(savedTheme);
-    } else if (systemPrefersDark) {
-      setTheme('dark');
-    }
+    setTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
   }, []);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-    localStorage.setItem('theme', theme);
-  }, [theme]);
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    document.documentElement.classList.toggle('dark', next === 'dark');
+    try { localStorage.setItem('theme', next); } catch (e) { /* private mode */ }
+  };
 
-  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+  const isDark = theme === 'dark';
+  const label = isDark ? labelLight : labelDark;
 
   return (
-    <button onClick={toggleTheme} className="p-2 rounded">
-      <MoonIcon />
+    <button onClick={toggleTheme} className="icon-btn" aria-label={label} title={label}>
+      {isDark ? <SunIcon className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
     </button>
   );
 }
-

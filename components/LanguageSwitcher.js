@@ -1,35 +1,51 @@
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
 
+// Material 3 segmented button for EN / FA.
 export default function LanguageSwitcher() {
   const router = useRouter();
   const { locale, locales, asPath } = router;
 
   useEffect(() => {
-    // Set the `dir` and `className` based on the current locale
-    document.documentElement.dir = locale === 'fa' ? 'rtl' : 'ltr';
-    document.documentElement.className = locale === 'fa' ? 'rtl' : 'ltr';
+    const html = document.documentElement;
+    const dir = locale === 'fa' ? 'rtl' : 'ltr';
+    html.dir = dir;
+    html.lang = locale;
+    // only swap the direction classes, keep `dark` and anything else
+    html.classList.remove('rtl', 'ltr');
+    html.classList.add(dir);
   }, [locale]);
 
   const changeLanguage = (lang) => {
     if (lang !== locale) {
-      router.push(asPath, asPath, { locale: lang });
+      router.push(asPath, asPath, { locale: lang, scroll: false });
     }
   };
 
   return (
-    <div className="flex lg:space-x-4 space-x-2 rtl:space-x-reverse text-sm sm:text-base">
-      {locales.map((lang) => (
-        <button
-          key={lang}
-          onClick={() => changeLanguage(lang)}
-          className={`lg:px-4 py-2 px-2.5  rounded ${
-            lang === locale ? 'bg-[#3895ce] text-white' : 'bg-gray-300'
-          }`}
-        >
-          {lang.toUpperCase()}
-        </button>
-      ))}
+    <div
+      role="group"
+      aria-label="Language"
+      className="inline-flex h-9 overflow-hidden rounded-full border border-outline text-xs font-semibold"
+      dir="ltr"
+    >
+      {locales.map((lang, i) => {
+        const active = lang === locale;
+        return (
+          <button
+            key={lang}
+            onClick={() => changeLanguage(lang)}
+            aria-pressed={active}
+            className={`relative min-w-[44px] px-3 transition-colors ${i > 0 ? 'border-l border-outline' : ''} ${
+              active
+                ? 'bg-primary-container text-on-primary-container'
+                : 'text-on-surface hover:bg-on-surface/[.08]'
+            }`}
+          >
+            {lang.toUpperCase()}
+          </button>
+        );
+      })}
     </div>
   );
 }
